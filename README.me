@@ -1,0 +1,74 @@
+# Jogo de Ritmo com Vídeo
+
+Um jogo de ritmo inspirado em jogos como *Guitar Hero* e *Fortnite Rhythm*, onde você acerta notas que descem na tela acompanhando a música do vídeo.
+
+---
+
+## Como Jogar
+
+1. Clique no input de arquivo e selecione um vídeo de sua preferência.
+2. As notas começarão a aparecer sincronizadas com a música.
+3. Use as teclas:
+   - `D` ou `ArrowLeft` → Nota verde
+   - `F` ou `ArrowDown` → Nota vermelha
+   - `J` ou `ArrowUp` → Nota amarela
+   - `K` ou `ArrowRight` → Nota azul
+4. Acertar notas aumenta a pontuação e o combo.
+5. Erros diminuem a pontuação e resetam a velocidade das notas para o normal.
+
+---
+
+## Funcionalidades
+
+- **Notas diagonais**: Cada nota se move em uma trajetória diagonal da tela até a linha de acerto.
+- **Sistema de pontuação**: Acertos dão 100, 50 ou 25 pontos dependendo da precisão.
+- **Combo**: Ao acertar 5 ou mais notas consecutivas, a velocidade das notas aumenta suavemente.
+- **Flash nos botões**: Cada acerto gera um efeito de flash sobre o botão correspondente.
+- **Feedback de erro**: Quando você erra, o botão pisca, a linha de acerto treme e toca som de erro.
+- **Suavização de velocidade**: A aceleração das notas é gradual para não atrapalhar o ritmo do jogador.
+- **Evita notas fantasmas**: Notas não se sobrepõem e não piscam quando próximas umas das outras.
+
+---
+
+## Estrutura do Projeto
+
+- `index.html` → Contém a estrutura principal do jogo, botões, linha de acerto e input de vídeo.
+- `style.css` → Estilização de notas, linha, botões e efeitos visuais.
+- `script.js` → Lógica do jogo, movimentação das notas, sistema de pontuação, aceleração, flash e detecção de beats do áudio.
+
+---
+
+## Dependências
+
+- Nenhuma biblioteca externa. Todo o jogo é feito em **HTML**, **CSS** e **JavaScript puro**.
+- Para som de erro, você precisa do arquivo `erro.mp3` no mesmo diretório.
+
+---
+
+## Como Funciona
+
+1. O vídeo é carregado e reproduzido.
+2. Um analisador de áudio (`AudioContext`) detecta beats do vídeo.
+3. Ao detectar um beat, uma nota é gerada na tela, evitando notas fantasmas.
+4. As notas se movimentam diagonalmente até a linha de acerto.
+5. Quando o jogador acerta ou erra, a pontuação é atualizada e efeitos visuais são aplicados.
+6. Acertos consecutivos aumentam a velocidade das notas suavemente.
+
+---
+
+## Personalizações Futuras
+
+- Adicionar efeitos de luz tipo *Fortnite* ao acerto.
+- Sincronizar notas exatamente com a batida da música.
+- Modos de dificuldade e diferentes trajetórias de notas.
+- Rankings e placar online.
+
+---
+
+## Autor
+
+Desenvolvido por ryancunhha.
+
+---
+
+Divirta-se jogando e aprimorando seu ritmo! 🎶🕹️

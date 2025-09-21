@@ -1,0 +1,200 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+main {
+    overflow: hidden;
+}
+
+video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -1;
+}
+
+.hud {
+    position: absolute;
+    padding: 1vh;
+    font-family: Arial, Helvetica, sans-serif;
+    color: rgb(0, 0, 0);
+}
+
+#game {
+    height: 100vh;
+}
+
+#game section {
+    margin: 0 auto;
+    opacity: 0;
+    transition: opacity 1s;
+    clip-path: polygon(27% 30%, 73% 30%, 90% 100%, 10% 100%);
+    width: 50%;
+    height: 100%;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.176);
+}
+
+.nota {
+    position: absolute;
+    width: 80px;
+    height: 20px;
+    top: 80%;
+    border-radius: 10px;
+    left: 50%;
+}
+
+.nota[data-color="red"] {
+    background: #ac1d2b;
+}
+
+.nota[data-color="green"] {
+    background: #2ea330;
+}
+
+.nota[data-color="yellow"] {
+    background: #ffff44;
+}
+
+.nota[data-color="blue"] {
+    background: #3681c8;
+}
+
+.linha {
+    position: absolute;
+    bottom: 105px;
+    width: 50%;
+    height: 5px;
+    background: white;
+    pointer-events: none;
+    transition: background .08s;
+}
+
+.linha.hit {
+    background: lime;
+}
+
+.erro {
+    background-color: rgb(127, 0, 0);
+}
+
+.controles {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5vw;
+    z-index: 1;
+    margin-bottom: 7.5vh;
+    margin-right: 0px;
+}
+
+.controles button {
+    display: flex;
+    padding: 2.5px 52px;
+    border-radius: 40px;
+    border: 2px solid;
+    font-weight: 700;
+}
+
+.controles button[data-color="red"] {
+    background: #a91523;
+    margin-bottom: 2vh;
+}
+
+.controles button[data-color="green"] {
+    background: #29942b;
+    margin-bottom: 2vh;
+}
+
+.controles button[data-color="yellow"] {
+    background: #f1f136;
+    margin-bottom: 2vh;
+}
+
+.controles button[data-color="blue"] {
+    background: #3383cf;
+    margin-bottom: 2vh;
+}
+
+.controles button.miss {
+    transform: scale(.95);
+    opacity: .6;
+    transition: .08s;
+}
+
+#game.shake {
+    animation: shake 0.05s;
+}
+
+@keyframes shake {
+    0% {
+        transform: translate(0px, 0px) rotate(0deg);
+    }
+
+    10% {
+        transform: translate(-5px, 2px) rotate(-2deg);
+    }
+
+    20% {
+        transform: translate(5px, -2px) rotate(2deg);
+    }
+
+    30% {
+        transform: translate(-5px, 2px) rotate(-2deg);
+    }
+
+    40% {
+        transform: translate(5px, -2px) rotate(2deg);
+    }
+
+    50% {
+        transform: translate(-5px, 2px) rotate(-2deg);
+    }
+
+    60% {
+        transform: translate(5px, -2px) rotate(2deg);
+    }
+
+    70% {
+        transform: translate(-2px, 1px) rotate(-1deg);
+    }
+
+    80% {
+        transform: translate(2px, -1px) rotate(1deg);
+    }
+
+    90% {
+        transform: translate(-1px, 1px) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(0px, 0px) rotate(0deg);
+    }
+}
+
+.Score {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    background-color: white;
+    border-radius: 100px;
+    width: 50px;
+    height: 50px;
+    color: black;
+    font-family: Arial, Helvetica, sans-serif;
+    top: 91vh;
+    z-index: 2;
+    left: 48%;
+}
+
+.controles button.flash {
+    box-shadow: 0 0 25px 10px rgba(200, 220, 255, 0.9);
+    transition: box-shadow 0.15s ease-out;
+}
